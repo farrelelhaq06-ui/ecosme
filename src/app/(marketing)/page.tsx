@@ -12,6 +12,7 @@ import {
   Handshake,
   Leaf,
   PiggyBank,
+  QrCode,
   Radio,
   Repeat,
   ShieldCheck,
@@ -21,6 +22,7 @@ import {
 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { MascotAvatar } from "@/components/brand/logo";
+import { SmegoQrSection } from "@/components/brand/smego-qr-card";
 import { BankPreview, DashboardPreview } from "@/components/marketing/previews";
 import { PricingCards, SectionHeading } from "@/components/marketing/sections";
 import { STEPS } from "@/components/marketing/steps";
@@ -50,6 +52,10 @@ export default function LandingPage() {
               </ButtonLink>
               <ButtonLink href="/how-it-works" size="lg" variant="outline">
                 Lihat Cara Kerja
+              </ButtonLink>
+              <ButtonLink href="#tanya-smego" size="lg" variant="outline">
+                <QrCode className="size-4 text-brand-700" aria-hidden />
+                Scan QR Tanya SMEGO
               </ButtonLink>
             </div>
             <p className="mt-6 flex items-center gap-2 text-[13px] text-muted">
@@ -129,6 +135,9 @@ export default function LandingPage() {
           </ol>
         </div>
       </section>
+
+      {/* QR SMEGO: PRODUCT INTRODUCTION & USAGE FLOW */}
+      <SmegoQrSection />
 
       {/* PRODUCT PREVIEW */}
       <section className="py-20 lg:py-28">

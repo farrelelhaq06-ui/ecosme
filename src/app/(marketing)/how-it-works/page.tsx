@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
+import { SmegoQrSection } from "@/components/brand/smego-qr-card";
 import { STEPS } from "@/components/marketing/steps";
 import { DEFAULT_TARIFF } from "@/lib/config";
 import { fmtNumber } from "@/lib/utils";
@@ -56,6 +57,8 @@ export default function HowItWorksPage() {
           </ButtonLink>
         </div>
       </section>
+
+      <SmegoQrSection className="border-t border-line bg-canvas" />
     </>
   );
 }

@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone, QrCode } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
+import { SMEGO_DEFAULT_GREETING } from "@/components/brand/smego-qr-card";
 
 const COLS = [
   {
@@ -32,7 +34,7 @@ const COLS = [
 export function MarketingFooter() {
   return (
     <footer className="bg-forest-950 text-white/70">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.4fr_repeat(3,1fr)] lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.35fr_repeat(3,0.75fr)_1.25fr] lg:px-8">
         <div>
           <Logo inverted />
           <p className="mt-4 max-w-sm text-[14px] leading-6">Smart Energy. Measurable Savings. Smarter Green Financing.</p>
@@ -63,6 +65,32 @@ export function MarketingFooter() {
             </ul>
           </nav>
         ))}
+        {/* Scannable SMEGO QR Card in Footer */}
+        <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+          <div className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-brand-300">
+            <QrCode className="size-3.5" aria-hidden />
+            Scan Tanya SMEGO
+          </div>
+          <div className="mt-3 flex items-center gap-3.5">
+            <div className="shrink-0 rounded-xl bg-white p-2 shadow-md">
+              <Image
+                src="/brand/qr-smego.png"
+                alt="Kode QR SMEGO — Pengenalan Produk & Alur Penggunaan"
+                width={92}
+                height={92}
+                className="size-[88px] object-contain"
+              />
+            </div>
+            <div className="min-w-0 text-xs">
+              <p className="font-semibold text-white">
+                Pengenalan Produk &amp; Alur Penggunaan
+              </p>
+              <p className="mt-1 rounded-lg bg-black/30 px-2 py-1.5 font-mono text-[11px] text-emerald-200">
+                &ldquo;{SMEGO_DEFAULT_GREETING}&rdquo;
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-[12px] text-white/50 sm:px-6 md:flex-row md:justify-between lg:px-8">

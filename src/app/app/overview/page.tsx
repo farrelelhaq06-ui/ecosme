@@ -35,6 +35,7 @@ import { DonutChart } from "@/components/charts/donut-chart";
 import { MACHINE_COLORS, VIZ } from "@/components/charts/format";
 import { ScoreRing } from "@/components/data/score-ring";
 import { MascotAvatar } from "@/components/brand/logo";
+import { SmegoDashboardBanner } from "@/components/brand/smego-qr-card";
 
 export const metadata: Metadata = { title: "Ringkasan" };
 
@@ -431,6 +432,8 @@ export default async function OverviewPage({ searchParams }: { searchParams: Pro
           Buka monitoring detail <ArrowRight />
         </ButtonLink>
       </div>
+
+      <SmegoDashboardBanner />
     </>
   );
 }

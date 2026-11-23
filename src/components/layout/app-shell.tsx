@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { demoLoginAction, logoutAction } from "@/app/actions/auth";
 import { Logo, LogoMark, MascotAvatar } from "@/components/brand/logo";
+import { SmegoQrTopbarTrigger } from "@/components/brand/smego-qr-card";
 import { NAV, PORTAL_META, SEGMENT_LABEL, type Portal } from "@/components/layout/nav";
 import { cn, fmtIdrCompact, fmtNumber, fmtRelative } from "@/lib/utils";
 
@@ -1143,6 +1144,7 @@ function Topbar({
         </button>
         <Breadcrumbs pathname={pathname} />
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+          <SmegoQrTopbarTrigger />
           {demoMode && (
             <span
               title="Seluruh data pada lingkungan ini adalah simulasi demonstrasi."
