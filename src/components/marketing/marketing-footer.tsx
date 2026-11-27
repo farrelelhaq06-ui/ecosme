@@ -1,8 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone, QrCode } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone, QrCode } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
-import { SMEGO_DEFAULT_GREETING } from "@/components/brand/smego-qr-card";
+import {
+  SMEGO_DEFAULT_GREETING,
+  SMEGO_WHATSAPP_NUMBER,
+  SMEGO_WHATSAPP_URL,
+} from "@/components/brand/smego-qr-card";
 
 const COLS = [
   {
@@ -44,7 +48,15 @@ export function MarketingFooter() {
               <Mail className="size-4 text-brand-400" aria-hidden /> halo@ecosme.example <span className="text-white/40">(placeholder)</span>
             </li>
             <li className="flex items-center gap-2">
-              <Phone className="size-4 text-brand-400" aria-hidden /> +62 xxx-xxxx-xxxx <span className="text-white/40">(placeholder)</span>
+              <Phone className="size-4 text-brand-400" aria-hidden />
+              <a
+                href={SMEGO_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-brand-300 underline-offset-2 hover:text-white hover:underline"
+              >
+                WhatsApp: {SMEGO_WHATSAPP_NUMBER}
+              </a>
             </li>
             <li className="flex items-center gap-2">
               <MapPin className="size-4 text-brand-400" aria-hidden /> Indonesia <span className="text-white/40">(alamat menyusul)</span>
@@ -88,6 +100,15 @@ export function MarketingFooter() {
               <p className="mt-1 rounded-lg bg-black/30 px-2 py-1.5 font-mono text-[11px] text-emerald-200">
                 &ldquo;{SMEGO_DEFAULT_GREETING}&rdquo;
               </p>
+              <a
+                href={SMEGO_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-brand-500 px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-brand-400"
+              >
+                <MessageCircle className="size-3.5" aria-hidden />
+                WA: {SMEGO_WHATSAPP_NUMBER}
+              </a>
             </div>
           </div>
         </div>

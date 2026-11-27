@@ -9,7 +9,9 @@ import {
   CheckCircle2,
   Copy,
   Maximize2,
+  MessageCircle,
   MessageSquareText,
+  PhoneCall,
   QrCode,
   Smartphone,
   Sparkles,
@@ -21,6 +23,11 @@ import { cn } from "@/lib/utils";
 
 export const SMEGO_DEFAULT_GREETING =
   "Halo SMEGO, saya ingin bertanya tentang produk";
+
+export const SMEGO_WHATSAPP_NUMBER = "082277812389";
+
+export const SMEGO_WHATSAPP_URL =
+  "https://wa.me/6282277812389?text=Halo%20SMEGO%2C%20saya%20ingin%20bertanya%20tentang%20produk";
 
 const SMEGO_QA_FLOWS = [
   {
@@ -188,6 +195,15 @@ export function SmegoQrSection({ className }: { className?: string }) {
                 <p className="mt-1.5 rounded-xl bg-black/30 px-3 py-2 font-mono text-xs font-semibold text-emerald-200">
                   &ldquo;{SMEGO_DEFAULT_GREETING}&rdquo;
                 </p>
+                <a
+                  href={SMEGO_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-3.5 py-2.5 text-xs font-bold text-white shadow-md transition hover:bg-brand-400"
+                >
+                  <MessageCircle className="size-4" aria-hidden />
+                  Hubungi WhatsApp Langsung: {SMEGO_WHATSAPP_NUMBER}
+                </a>
               </div>
             </div>
 
@@ -383,6 +399,15 @@ export function SmegoQrModal({ onClose }: { onClose: () => void }) {
             <p className="mt-2 rounded-xl bg-white px-3.5 py-2.5 font-mono text-xs font-bold text-brand-900 ring-1 ring-brand-200">
               &ldquo;{SMEGO_DEFAULT_GREETING}&rdquo;
             </p>
+            <a
+              href={SMEGO_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-brand-500"
+            >
+              <MessageCircle className="size-4" aria-hidden />
+              Chat WhatsApp Langsung: {SMEGO_WHATSAPP_NUMBER}
+            </a>
           </div>
 
           <div className="mt-4 grid w-full grid-cols-2 gap-2.5 text-left text-xs">
@@ -479,10 +504,19 @@ export function SmegoDashboardBanner() {
                 </code>
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2 pt-1 sm:justify-start">
+                <a
+                  href={SMEGO_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-brand-500 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-brand-400"
+                >
+                  <PhoneCall className="size-3.5" aria-hidden />
+                  WhatsApp: {SMEGO_WHATSAPP_NUMBER}
+                </a>
                 <button
                   type="button"
                   onClick={() => setOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-brand-500 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-brand-400"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-white/20"
                 >
                   <Maximize2 className="size-3.5" aria-hidden />
                   Perbesar Kode QR

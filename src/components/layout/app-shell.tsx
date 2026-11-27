@@ -17,6 +17,7 @@ import {
   Leaf,
   LogOut,
   Menu,
+  MessageCircle,
   Radio,
   Search,
   Sparkles,
@@ -28,7 +29,11 @@ import {
 } from "lucide-react";
 import { demoLoginAction, logoutAction } from "@/app/actions/auth";
 import { Logo, LogoMark, MascotAvatar } from "@/components/brand/logo";
-import { SmegoQrTopbarTrigger } from "@/components/brand/smego-qr-card";
+import {
+  SMEGO_WHATSAPP_NUMBER,
+  SMEGO_WHATSAPP_URL,
+  SmegoQrTopbarTrigger,
+} from "@/components/brand/smego-qr-card";
 import { NAV, PORTAL_META, SEGMENT_LABEL, type Portal } from "@/components/layout/nav";
 import { cn, fmtIdrCompact, fmtNumber, fmtRelative } from "@/lib/utils";
 
@@ -186,10 +191,21 @@ export function AppShell({
         <main id="main" className="mx-auto w-full max-w-[1440px] flex-1 px-4 pb-12 pt-6 sm:px-6 lg:px-8">
           {children}
         </main>
-        <footer className="border-t border-line px-4 py-4 text-[12px] text-muted sm:px-6 lg:px-8">
-          <div className="mx-auto flex max-w-[1440px] flex-wrap justify-between gap-2">
-            <span>© {new Date().getFullYear()} EcoSME · Smart Energy. Measurable Savings. Smarter Green Financing.</span>
-            {demoMode && <span>Mode DEMO — seluruh data adalah simulasi dan bukan pembacaan sensor atau transaksi nyata.</span>}
+        <footer className="border-t border-line bg-white/75 px-4 py-4 text-[12px] text-muted sm:px-6 lg:px-8">
+          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span>© {new Date().getFullYear()} EcoSME · Smart Energy. Measurable Savings. Smarter Green Financing.</span>
+              {demoMode && <span className="text-ink-subtle">Mode DEMO — seluruh data adalah simulasi.</span>}
+            </div>
+            <a
+              href={SMEGO_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-3.5 py-1.5 text-[12px] font-bold text-white shadow-xs transition hover:bg-brand-500"
+            >
+              <MessageCircle className="size-3.5" aria-hidden />
+              Hubungi WhatsApp: {SMEGO_WHATSAPP_NUMBER}
+            </a>
           </div>
         </footer>
       </div>

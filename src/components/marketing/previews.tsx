@@ -10,9 +10,11 @@ import {
   Gauge,
   Landmark,
   Leaf,
+  MessageCircle,
   Zap,
   type LucideIcon,
 } from "lucide-react";
+import { SMEGO_WHATSAPP_NUMBER, SMEGO_WHATSAPP_URL } from "@/components/brand/smego-qr-card";
 import { cn } from "@/lib/utils";
 
 interface PreviewSection {
@@ -352,6 +354,22 @@ export function DashboardPreview({ className }: { className?: string }) {
                 ))}
               </ul>
             </div>
+          </div>
+
+          {/* Clickable WhatsApp Contact Bar at Bottom of Dashboard Preview */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-brand-200 bg-brand-50/75 px-3 py-2 text-[11px]">
+            <span className="font-medium text-forest">
+              Butuh konsultasi atau demo langsung? Hubungi WhatsApp kami:
+            </span>
+            <a
+              href={SMEGO_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-2.5 py-1 text-[11px] font-bold text-white shadow-2xs transition hover:bg-brand-500"
+            >
+              <MessageCircle className="size-3.5" aria-hidden />
+              WhatsApp: {SMEGO_WHATSAPP_NUMBER}
+            </a>
           </div>
         </div>
       </div>
