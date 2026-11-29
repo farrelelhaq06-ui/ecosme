@@ -17,20 +17,20 @@ const jbmono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://ecosme.id"),
   title: {
-    default: "EcoSME — Smart Energy & Green Finance Platform untuk IKM",
-    template: "%s · EcoSME",
+    default: "SMEGO — Smart Energy & Green Finance Platform untuk IKM",
+    template: "%s · SMEGO",
   },
   description:
-    "EcoSME membantu IKM memantau penggunaan listrik per mesin, mengoptimalkan biaya energi, mengukur penghematan dengan baseline terdokumentasi, dan menyiapkan data pendukung pembiayaan hijau.",
-  applicationName: "EcoSME",
+    "SMEGO (EcoSME) membantu IKM memantau penggunaan listrik per mesin, mengoptimalkan biaya energi, mengukur penghematan dengan baseline terdokumentasi, dan menyiapkan data pendukung pembiayaan hijau.",
+  applicationName: "SMEGO",
   icons: {
     icon: "/brand/logo.png",
     shortcut: "/brand/logo.png",
     apple: "/brand/logo.png",
   },
-  keywords: ["IoT energi", "IKM", "efisiensi energi", "pembiayaan hijau", "monitoring listrik", "green finance", "M&V"],
+  keywords: ["SMEGO", "IoT energi", "IKM", "efisiensi energi", "pembiayaan hijau", "monitoring listrik", "green finance", "M&V"],
   openGraph: {
-    title: "EcoSME — Smart Energy. Measurable Savings. Smarter Green Financing.",
+    title: "SMEGO — Smart Energy. Measurable Savings. Smarter Green Financing.",
     description: "Pantau Energi, Optimalkan Biaya, Siapkan Pembiayaan Hijau.",
     type: "website",
     locale: "id_ID",

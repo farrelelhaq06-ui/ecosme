@@ -13,7 +13,7 @@ export function LogoMark({ className, size = 32 }: { className?: string; size?: 
     >
       <Image
         src="/brand/logo.png"
-        alt="Logo EcoSME"
+        alt="Logo SMEGO"
         width={size * 2}
         height={size * 2}
         className="size-full object-contain"
@@ -38,12 +38,12 @@ export function Logo({
     <Link
       href={href}
       className={cn("group inline-flex items-center gap-2.5 rounded-lg transition-opacity hover:opacity-95", className)}
-      aria-label="EcoSME — beranda"
+      aria-label="SMEGO — beranda"
     >
       <LogoMark className={inverted ? "ring-white/20 shadow-md" : "ring-slate-200 shadow-sm"} />
       {!compact && (
         <span className={cn("text-[17.5px] font-extrabold tracking-tight", inverted ? "text-white" : "text-forest")}>
-          Eco<span className={inverted ? "text-brand-300" : "text-brand-500"}>SME</span>
+          SME<span className={inverted ? "text-brand-300" : "text-brand-500"}>GO</span>
         </span>
       )}
     </Link>
